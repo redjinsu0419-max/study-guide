@@ -10,6 +10,7 @@ import '../models/solution_result.dart';
 import 'app_exception.dart';
 
 class BackendService {
+  static const bool _apiEnabled = false;
   BackendService({
     FirebaseAuth? auth,
     http.Client? client,
@@ -26,6 +27,7 @@ class BackendService {
     required int grade,
     required String subject,
   }) async {
+    if (!_apiEnabled) throw const AppException('공개판에서는 AI 풀이를 사용할 수 없습니다.');
     if (!AppConfig.hasBackendUrl) {
       throw const AppException(
         'Cloudflare Worker 주소가 아직 설정되지 않았습니다.',
