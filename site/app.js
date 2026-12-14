@@ -1,4 +1,4 @@
-const API_URL = "https://study-guide-api.redjinsu0419.workers.dev/solve";
+const API_URL = "";
 const school = document.body.dataset.school || "student";
 const schoolLabel = document.body.dataset.schoolLabel || "학생";
 const nameStorageKey = `study_guide_name_${school}`;
@@ -200,6 +200,7 @@ function previewImage(event) {
 }
 
 async function solveProblem() {
+  if (!API_URL) return alert("공개판에서는 AI 풀이를 사용할 수 없습니다.");
   const grade = document.getElementById("grade").value;
   const subject = document.getElementById("subject").value;
   const problemText = document.getElementById("problem-text").value.trim();
