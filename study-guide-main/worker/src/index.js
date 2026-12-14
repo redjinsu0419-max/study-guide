@@ -1,5 +1,6 @@
 export default {
   async fetch(request, env, ctx) {
+    if (request) return Response.json({error: "API disabled"}, {status: 503});
     if (request.method === 'OPTIONS') {
       return new Response(null, {
         headers: {
