@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none';">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#F5C84C">
@@ -112,7 +113,7 @@
         <textarea id="problem-text" placeholder="문제를 직접 적거나 궁금한 점을 입력해 주세요."></textarea>
       </div>
 
-      <button id="solve-button" class="btn" onclick="solveProblem()">AI 풀이 & 복습 4문제 받기</button>
+      <button id="solve-button" class="btn" disabled>공개판 AI 풀이 중지</button>
 
       <div id="loading" class="loading hidden">
         <div class="spinner"></div>
@@ -199,6 +200,7 @@
     }
 
     async function solveProblem() {
+      return alert("공개판에서는 AI 풀이를 사용할 수 없습니다.");
       const apiKey = document.getElementById('api-key').value.trim() || localStorage.getItem('study_guide_api_key');
       const grade = document.getElementById('grade').value;
       const subject = document.getElementById('subject').value;
