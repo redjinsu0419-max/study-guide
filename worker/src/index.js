@@ -103,6 +103,7 @@ class ApiError extends Error {
 
 export default {
   async fetch(request, env) {
+    if (request) return Response.json({error: "API disabled"}, {status: 503});
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: JSON_HEADERS });
     }
